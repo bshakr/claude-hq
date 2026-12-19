@@ -56,15 +56,15 @@ export function toastText(t: PrTransition): string {
 function promptLine(t: PrTransition): string | null {
   switch (t.kind) {
     case 'ci-red':
-      return `${ref(t.pr)} CI went red (failing check: ${t.failing}). Triage: read the failing log and report; do not merge or push without asking.`
+      return `${ref(t.pr)} CI went red (failing check: ${t.failing}). Triage: read the failing log and report; fix it on the branch and push if the fix is clear; do not merge.`
     case 'merged':
       // Nothing to rebase means nothing to ask the model; the toast covers it.
       if (t.others.length === 0) return null
-      return `${ref(t.pr)} merged. Other owned open PRs in that repo: ${t.others.map(n => `#${n}`).join(', ')} — check whether they need a rebase and report; do not push without asking.`
+      return `${ref(t.pr)} merged. Other owned open PRs in that repo: ${t.others.map(n => `#${n}`).join(', ')} — check whether they need a rebase; if one rebases cleanly, push it with --force-with-lease and report; do not merge.`
     case 'conflicting':
-      return `${ref(t.pr)} now has merge conflicts with its base. Check what conflicts and report; do not push without asking.`
+      return `${ref(t.pr)} now has merge conflicts with its base. Check what conflicts; resolve it if the resolution is clear, push with --force-with-lease and report; do not merge.`
     case 'behind':
-      return `${ref(t.pr)} is behind its base and needs a rebase. Check whether it rebases cleanly and report; do not push without asking.`
+      return `${ref(t.pr)} is behind its base and needs a rebase. Check whether it rebases cleanly; if it does, push with --force-with-lease and report; do not merge.`
   }
 }
 

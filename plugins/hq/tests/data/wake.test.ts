@@ -68,7 +68,7 @@ describe('wake prompt and toasts', () => {
   test('one transition is one line; several batch into one prompt', () => {
     const red = { kind: 'ci-red' as const, pr: pr(1, { ci: RED }), failing: 'rspec' }
     expect(wakePrompt([red])).toBe(
-      '[hq] acme/app#1 CI went red (failing check: rspec). Triage: read the failing log and report; do not merge or push without asking.',
+      '[hq] acme/app#1 CI went red (failing check: rspec). Triage: read the failing log and report; fix it on the branch and push if the fix is clear; do not merge.',
     )
     const prompt = wakePrompt([red, { kind: 'behind', pr: pr(2) }, { kind: 'merged', pr: pr(3), others: [4] }])!
     expect(prompt.split('\n')).toHaveLength(4)
@@ -232,7 +232,7 @@ for (const wake of [undefined, false] as const) {
       wake === false
         ? []
         : [
-            '[hq] acme/app#40 CI went red (failing check: rspec). Triage: read the failing log and report; do not merge or push without asking.',
+            '[hq] acme/app#40 CI went red (failing check: rspec). Triage: read the failing log and report; fix it on the branch and push if the fix is clear; do not merge.',
           ],
     )
     expect(h.statuses.at(-1)).toBe('hq: PRs 1 red')
